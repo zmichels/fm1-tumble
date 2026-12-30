@@ -1,0 +1,11 @@
+.DS_Store
+__pycache__/
+*.py[cod]
+.venv/
+fm1env/
+/fm1-base/
+/rebuilt/
+/source/app/build/
+/source/app/web/
+/source/firmware*.json
+*.zip

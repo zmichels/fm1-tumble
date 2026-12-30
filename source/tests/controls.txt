@@ -1,0 +1,76 @@
+wait 600
+tap EDIT
+spin K4 -4
+wait 70
+expect lev 69
+tap ENV
+spin K4 4
+wait 70
+expect color 68
+tap LFO
+spin K4 5
+wait 60
+expect motion 15
+tap FX
+spin K2 1
+spin K1 1
+spin K3 3
+spin K4 2
+wait 60
+expect lev 72
+expect color 71
+expect space 78
+expect swing 29
+tap GLO
+spin K1 12
+spin K2 1
+spin K3 2
+spin K4 1
+wait 60
+expect lane 0
+expect bpm 104
+expect swing 32
+expect space 84
+tap ARP
+spin K3 3
+spin K4 2
+wait 70
+expect key 5
+expect scale 2
+tap SAVE
+expect saved 1
+spin PRESET 1
+wait 90
+expect patch 1
+expect plen 5
+expect key 2
+spin PRESET -2
+wait 100
+expect patch 8
+expect key 5
+expect bpm 104
+expect scale 2
+expect color 71
+tap HOME
+expect page 0
+key b1 down 90
+wait 80
+tap SEQ
+key b1 up
+wait 60
+expect page 0
+expect jumbles 0
+expect seqarm 0
+expect lane 1
+expect length 16
+expect mode 5
+expect sound 6
+tapkey b3
+expect lane 3
+expect mode 5
+expect sound 13
+tap OCT-
+tapkey b1
+expect lane 1
+expect mode 2
+expect sound 5

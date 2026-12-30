@@ -1,0 +1,70 @@
+# Use the host's simulated 1 MiB image to boot with a real store header.
+wait 600
+tap SEQ
+tapkey w8
+press SAVE
+wait 800
+release SAVE
+wait 70
+tapkey w3
+press SAVE
+wait 1120
+release SAVE
+wait 70
+expect slots 8
+expect queued 1
+wait 2000
+expect queued 0
+expect store_writes 1
+flash_dump grooves-host.bin
+flash_load grooves-host.bin
+power
+wait 600
+expect blocked 0
+expect slots 8
+expect lenD 16
+# Simulate foreign bytes at the tail of the second sector. Only the
+# simulator's RAM changes. Keep the valid first copy available for recall.
+data /dev/zero 0x9EFFF
+expect data.0x9EFFF 0
+power
+wait 600
+expect blocked 1
+expect slots 8
+press SAVE
+wait 800
+release SAVE
+wait 70
+tapkey w3
+press SAVE
+wait 1130
+release SAVE
+wait 2000
+expect bank 1
+expect queued 0
+expect store_tries 1
+expect store_writes 1
+expect slots 8
+expect lenD 16
+expect source 0
+tap SEL
+expect source 4
+expect lenD 9
+expect bank 0
+expect blocked 1
+expect data.0x9EFFF 0
+expect store_tries 1
+# The snapshot remains available from RAM even under flash protection.
+tap SAVE
+expect saved 1
+spin PRESET -1
+wait 2000
+expect patch 8
+expect lenD 9
+expect store_tries 1
+power
+wait 600
+expect blocked 1
+expect saved 0
+expect patch 0
+expect slots 8

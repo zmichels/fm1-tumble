@@ -1,0 +1,53 @@
+wait 600
+expect patch 0
+expect lane 3
+expect sound 13
+expect mode 5
+expect n0 0
+tap ARP
+spin K2 5
+wait 80
+expect plen 5
+key w0 down 100
+wait 90
+spin K1 2
+wait 80
+key w0 up
+wait 80
+expect n0 2
+expect pins 1
+tap REC
+wait 100
+expect arm 1
+expect running 1
+spin K1 -4
+wait 170
+expect left >0
+wait 1100
+expect left 0
+expect arm 0
+expect n0 2
+expect n1 -2
+expect n2 -2
+expect mode 5
+expect length 16
+tap OCT-
+expect n0 2
+expect n1 1
+tap OCT+
+expect n1 -2
+tapkey b10
+wait 50
+expect n0 2
+expect pins 1
+tapkey w0
+wait 70
+expect pins 0
+tap SEL
+expect pitch 0
+tap SEL
+expect pitch 1
+tap PLAY
+expect running 0
+expect peak_db_min -35
+expect peak_db_max -0.5

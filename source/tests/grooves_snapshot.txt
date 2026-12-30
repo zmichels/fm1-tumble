@@ -1,0 +1,89 @@
+# The recipe is captured on press. An encoder move before release must
+# still leave the original 13-step pattern available under PRESETS.
+wait 600
+tap PLAY
+tap SEQ
+tapkey w12
+press SAVE
+wait 90
+spin K4 -4
+wait 70
+release SAVE
+wait 70
+expect saved 1
+expect bank 0
+expect queued 1
+expect lenD 9
+spin PRESET -1
+wait 2000
+expect patch 8
+expect lenD 13
+expect running 1
+expect store_tries 0
+expect slots 0
+# A newer tap replaces that pending snapshot. Later edits do not replace it.
+tapkey w10
+tap SAVE
+expect saved 1
+expect queued 1
+tapkey w7
+expect lenD 8
+tap PLAY
+wait 900
+expect store_tries 0
+expect queued 1
+wait 2000
+expect queued 0
+expect store_writes 1
+expect lenD 8
+power
+wait 600
+expect running 0
+expect saved 1
+expect patch 8
+expect slots 0
+expect source 0
+expect lenD 11
+expect queued 0
+# A failure must preserve RAM recall and avoid an automatic retry.
+tap SEQ
+tapkey w5
+flash_fail 1
+tap SAVE
+wait 2000
+expect store_tries 2
+expect store_writes 1
+expect queued 1
+spin PRESET 1
+wait 70
+expect patch 0
+spin PRESET -1
+wait 2000
+expect lenD 6
+expect queued 1
+flash_fail 0
+wait 3300
+expect store_tries 2
+tap SAVE
+wait 2000
+expect queued 0
+expect store_tries 3
+expect store_writes 2
+power
+wait 600
+expect running 0
+expect saved 1
+expect patch 8
+expect lenD 6
+# Cutting power before the next flush must restore the previous snapshot.
+tap SEQ
+tapkey w2
+tap SAVE
+expect lenD 3
+expect queued 1
+power
+wait 600
+expect patch 8
+expect lenD 6
+expect queued 0
+expect store_tries 3

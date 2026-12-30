@@ -1,0 +1,101 @@
+# Tap SEQ for direct lengths. Playback, patch, part and generators survive.
+wait 600
+tap PLAY
+tap SEQ
+wait 850
+expect page 7
+expect running 1
+expect patch 0
+expect jumbles 0
+expect seqarm 0
+expect lane 3
+expect lenA 16
+expect lenB 16
+expect lenC 15
+expect lenD 16
+expect hitA 4
+expect hitB 2
+expect hitC 8
+expect hitD 6
+expect sound 13
+expect mode 5
+expect pitch 1
+expect plen 16
+# Each encoder has its own lane, even when part D stays selected.
+spin K1 -4
+wait 60
+spin K2 -3
+wait 60
+spin K3 -4
+wait 60
+spin K4 -9
+wait 60
+expect lane 3
+expect lenA 12
+expect lenB 13
+expect lenC 11
+expect lenD 7
+expect plen 7
+expect mode 5
+expect sound 13
+tap OCT-
+expect lenD 16
+expect plen 16
+expect lenC 11
+tap OCT+
+expect lenD 7
+expect plen 7
+# End stops, followed by a direct white-key edit and undo.
+spin K2 -25
+wait 60
+expect lenB 1
+spin K2 25
+wait 60
+expect lenB 16
+tapkey w12
+wait 60
+expect lenD 13
+expect plen 13
+expect mode 5
+expect mask 0
+tap OCT-
+expect lenD 7
+tap OCT+
+expect lenD 13
+# White-key length is per selected part. A hold must never add an accent.
+tapkey b2
+key w0 down 90
+wait 520
+key w0 up
+wait 80
+expect lane 2
+expect lenC 1
+expect lenD 13
+expect mode 6
+expect accents 0
+tapkey w15
+wait 80
+expect lenC 16
+expect mode 6
+expect running 1
+tap PLAY
+expect running 0
+# Explicit pitch lengths stay independent while resizing rhythm.
+spin PRESET 1
+wait 70
+tap SEQ
+expect patch 1
+expect lane 3
+expect plen 5
+spin K4 -13
+wait 80
+expect lenD 3
+expect plen 5
+tapkey w8
+wait 70
+expect lenD 9
+expect plen 5
+expect mode 6
+expect n0 -2
+expect n1 0
+expect jumbles 0

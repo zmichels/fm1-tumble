@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tumble · Dev 3 | FM-1 playing guide</title><style>:root{--bg:#14131c;--hi:#ff947c;--ac:#70e5cb;--panel:#272332;--l:#413c4a;--dim:#c8beca;}
+*{box-sizing:border-box}
+html{color-scheme:dark;scroll-padding-top:18px}
+body{margin:0;background:var(--bg);color:#fff6df;font:17px/1.55 -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}
+main{max-width:888px;margin:auto;padding:36px 32px 78px}
+a{color:var(--ac);text-decoration-thickness:1px;text-underline-offset:3px;overflow-wrap:anywhere}
+a:hover{color:#fff}
+a:focus-visible,audio:focus-visible{outline:3px solid var(--hi);outline-offset:4px}
+header,nav,.labels,.listen>div{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header,nav,.labels,.listen small,code,figcaption,th{font:600 12px/1.5 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.04em}
+header{border-bottom:1px solid var(--l);padding-bottom:14px;flex-wrap:wrap}
+header b{color:var(--hi)}
+nav{margin-top:16px;flex-wrap:wrap;justify-content:start;gap:10px 24px}
+nav a{text-decoration:none;border-bottom:1px solid var(--l)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) 210px;align-items:center;gap:36px;padding:38px 0 24px}
+h1,h2,h3,p,figure{margin:0}
+h1{font-size:clamp(64px,10vw,100px);letter-spacing:-.068em;line-height:1.03;color:var(--hi)}
+h2{font-size:clamp(26px,4.7vw,36px);letter-spacing:-.042em;line-height:1.12;margin:46px 0 16px;border-top:1px solid var(--l);padding-top:24px}
+h3{margin:28px 0 10px;color:var(--hi);font-size:20px}
+p,li,td{color:#e0e6e6}
+p{margin:0 0 15px}
+.hero p{font-size:19px;margin:14px 0 0}
+figure{width:100%;text-align:center}
+img{width:100%;height:auto;display:block;border:1px solid var(--l);border-radius:8px;image-rendering:pixelated}
+figcaption,.listen small{color:var(--dim);font-size:11px;margin-top:7px;display:block}
+.listen{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:var(--panel);padding:16px 20px;border-radius:10px}
+.listen strong{font-size:19px}
+.listen small{margin:0}
+audio{max-width:100%;width:330px;height:42px}
+.note{margin-top:20px;padding:4px 0 4px 15px;border-left:3px solid var(--hi);font-size:15px}
+strong{color:#fff5da}ol,ul{padding-left:25px}
+li{padding-left:5px;margin-bottom:14px}li::marker{color:var(--ac);font-weight:800}
+table{border-collapse:collapse;width:100%;font-size:16px;margin:18px 0 22px}
+th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--l)}
+th{background:var(--panel);color:var(--ac);text-transform:uppercase}
+td:first-child{color:var(--hi);font-weight:600;min-width:75px}
+td{line-height:1.36}tr:nth-child(even){background:#ffffff04}
+code{font-size:14px;color:var(--ac);overflow-wrap:anywhere;letter-spacing:0}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#090c12;border-radius:7px;padding:15px;line-height:1.32}
+pre code{font-weight:400;color:#edf1ed}
+footer{border-top:1px solid var(--l);margin-top:40px;padding-top:16px}
+@media(max-width:640px){
+main{padding:20px 18px 60px}
+body{font-size:16px}
+header,nav{font-size:11px;gap:9px 15px}
+.hero{padding:24px 0 20px;gap:14px;grid-template-columns:minmax(0,1fr) 90px}
+.hero>div{display:contents}
+.hero h1{grid-row:1;grid-column:1;font-size:clamp(43px,14.5vw,74px)}
+.hero p{grid-row:2;grid-column:span 2;margin:0;font-size:17px}
+figure{grid-row:1;grid-column:2}figcaption{font-size:9px;letter-spacing:0}
+.listen{padding:14px}.listen audio{width:100%}
+th,td{padding:8px 4px;overflow-wrap:anywhere}
+td:first-child{min-width:50px}
+table{font-size:14px}th{font-size:11px;letter-spacing:0}
+table.knobs{font-size:13px;table-layout:fixed}
+table.knobs td:first-child,table.knobs th:first-child{width:18%}
+pre code{font-size:13px}
+}
+@media print{
+body,header,nav,h1,h2,h3,code,strong,p,a,td,th,td:first-child,li,pre code,figcaption,.listen small{color:#101010!important;background:#fff!important}
+main{max-width:none;padding:0}body,p,td,li{font-size:10pt}
+audio,nav,footer{display:none}h1{font-size:44pt}h2,h3{break-after:avoid;margin-top:18px;padding-top:7px;font-size:17pt}
+tr,pre,li{break-inside:avoid}
+}
+@media(max-width:500px){
+nav{display:grid;grid-template-columns:repeat(3,1fr);gap:9px 18px}
+nav a{padding-bottom:4px}
+table.knobs,table.knobs tbody{display:block;width:100%}
+table.knobs thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(100%)}
+table.knobs tbody tr{display:grid;grid-template-columns:1fr 1fr;gap:0 15px;border-top:1px solid var(--l);padding:8px 6px 10px}
+table.knobs tr td:first-child{grid-column:span 2;width:auto;font-family:ui-monospace,monospace;font-weight:bold}
+table.knobs tr td{border:none;font-size:15px;padding:4px 0}
+table.knobs td:nth-child(2):before{content:'K1  '}
+table.knobs td:nth-child(3):before{content:'K2  '}
+table.knobs td:nth-child(4):before{content:'K3  '}
+table.knobs td:nth-child(5):before{content:'K4  '}
+table.knobs td:before{color:var(--ac);font:600 12px/1.5 ui-monospace,monospace;white-space:pre}
+}
+</style></head>
+<body><main id="top"><header><b>M-VAVE FM-1 &nbsp; / &nbsp; DEV 03</b><span>COMMUNITY PREVIEW</span></header>
+<nav aria-label="Guide"><a href="#play">FIRST PLAY</a><a href="#controls">CONTROLS</a><a href="#save">SAVE</a><a href="#install">INSTALL</a><a href="#recovery">RECOVERY</a><a href="#source">SOURCE</a></nav>
+<section class="hero"><div><h1>Tumble</h1><p>A four-part rhythm instrument for the M-VAVE FM-1. Give each part its own sound, rhythm and pitch loop. Lock the parts you like and let the others tumble.</p>
+</div><figure><img width="240" height="240" alt="Tumble running in the FM-1 simulator" src="screen.png"><figcaption>SIMULATED LCD</figcaption></figure></section>
+<section class="listen"><div><strong>Eleven and Seven<small>FM-1 USB &nbsp; / &nbsp; STEREO</small></strong></div><audio preload="metadata" controls aria-label="Eleven and Seven from the synth, trimmed and level-adjusted" src="demo.mp3"><a href="demo.mp3">Play recording</a></audio></section>
+<p class="note"><strong>Experimental firmware for the M-VAVE FM-1.</strong> Installing replaces your current instrument and can cost you saved work. Back up first. Read the installation and recovery sections before connecting.</p>
+
+<h2 id="play">First groove · Eleven and Seven</h2>
+<p>Count black keys and white keys separately, each starting at 1 on the left.</p>
+<ol>
+<li>Turn <strong>MASTER</strong> down, choose <strong>Undertow</strong> with <strong>PRESETS</strong> and press <strong>PLAY</strong>. Bring the volume up. Listen for the kick and brush under the plucked melody.</li>
+<li>Tap black <strong>1</strong> to select A. If <strong>LCK</strong> is off, tap black <strong>9</strong> to lock it. Select B with black <strong>2</strong> and do the same. Leave both locks on.</li>
+<li>Tap <strong>SEQ</strong>. Turn knob 3 to <strong>13</strong> and knob 4 to <strong>11</strong>. A and B keep cycling every 16 steps. Listen for the pluck landing in a different place against the kick.</li>
+<li>Stay on <strong>SEQ</strong>. Tap black <strong>4</strong> to select D, then white <strong>7</strong> to shorten its rhythm to seven steps. Use <strong>OCT−</strong> to undo and <strong>OCT+</strong> to redo. Listen to how seven steps sit against the kick.</li>
+<li>Tap black <strong>6</strong> for new sounds or <strong>7</strong> for new beats. A and B stay put. For a bigger change, hold <strong>SEQ</strong> alone for 0.7 seconds to jumble sounds, rhythms and lengths on every unlocked part.</li>
+</ol>
+<h2 id="controls">Play the keys</h2>
+<table>
+<thead>
+<tr>
+<th>Black key</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1–4</td>
+<td>Select and strike A–D. For silent selection use GLO knob 4.</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Mute or unmute the selected part.</td>
+</tr>
+<tr>
+<td>6 / 7 / 8</td>
+<td>Shuffle sounds within families / rhythms / lengths on unlocked parts.</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Lock or unlock the selected rhythm. Locking catches the current lap and protects the part from group shuffles. Unlock it to edit its length. You can still change sound, mix and pitch directly.</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Toggle solo. Several parts can solo together.</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Roll a new melody for the selected part. Pinned notes stay put.</td>
+</tr>
+</tbody>
+</table>
+<p>Hold a part key and tap <strong>SEQ</strong> to shuffle just that unlocked part’s sound and rhythm while keeping its length.</p>
+<p><strong>HOME</strong> turns the 16 white keys into sixteenth-note steps. Tap to toggle a hit. Hold for 0.4 seconds to add an accented hit or toggle its accent. Editing a generated rhythm captures that lap as a Hand pattern. Press <strong>SEL</strong> on HOME to catch all unlocked rhythms at once.</p>
+<h2 id="2">Shape the sound</h2>
+<p><strong>SELECT</strong> chooses any of 16 sounds. <strong>ALGORITHM</strong> chooses one of 10 rhythms. Try Euclid for evenly spaced hits, Wander for a rotating rhythm, or Reply to answer the preceding part. <strong>OCT− / OCT+</strong> undo and redo up to 32 edits.</p>
+<table class="knobs">
+<thead>
+<tr>
+<th>Page</th>
+<th>Knob 1</th>
+<th>Knob 2</th>
+<th>Knob 3</th>
+<th>Knob 4</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>HOME</td>
+<td>Length</td>
+<td>Hits</td>
+<td>Shift</td>
+<td>Motion</td>
+</tr>
+<tr>
+<td>SEQ</td>
+<td>Length A</td>
+<td>Length B</td>
+<td>Length C</td>
+<td>Length D</td>
+</tr>
+<tr>
+<td>ARP</td>
+<td>Pitch</td>
+<td>Pitch length</td>
+<td>Shared root</td>
+<td>Shared scale</td>
+</tr>
+<tr>
+<td>EDIT</td>
+<td>Level A</td>
+<td>Level B</td>
+<td>Level C</td>
+<td>Level D</td>
+</tr>
+<tr>
+<td>ENV</td>
+<td>Color A</td>
+<td>Color B</td>
+<td>Color C</td>
+<td>Color D</td>
+</tr>
+<tr>
+<td>LFO</td>
+<td>Motion A</td>
+<td>Motion B</td>
+<td>Motion C</td>
+<td>Motion D</td>
+</tr>
+<tr>
+<td>FX</td>
+<td>Part level</td>
+<td>Part color</td>
+<td>Room</td>
+<td>Swing</td>
+</tr>
+<tr>
+<td>GLO</td>
+<td>55–178 BPM</td>
+<td>Swing</td>
+<td>Room</td>
+<td>Select part</td>
+</tr>
+</tbody>
+</table>
+<h2 id="3">Make a melody</h2>
+<p>Select D and tap <strong>ARP</strong>. Set knob 2 to <strong>5</strong> against a seven-step rhythm. Both loops advance on every step, including rests. Try lengths from 1 to 16, or turn down to <strong>LINK</strong> to follow the rhythm length.</p>
+<p>Tap a white key to pin or unpin its pitch. Hold it and turn knob 1 to set and pin a note. <strong>REC</strong> arms a single pitch lap. Turn knob 1 to start recording. Pins survive the pass. <strong>SEL</strong> on ARP toggles the pitch loop.</p>
+<h2 id="save">Keep a groove</h2>
+<p>Tap <strong>SAVE</strong> for a Snapshot. Find it after Blank under PRESETS. On startup, Tumble loads the last written Snapshot if there is one, or Undertow otherwise. Playback starts stopped.</p>
+<p>For six more slots, hold <strong>SAVE</strong> for 0.7 seconds and release. Tap white <strong>1–6</strong>. Press <strong>SEL</strong> to recall or hold <strong>SAVE</strong> again for one second to store or replace. <strong>HOME</strong> exits. Undo cannot recover an overwritten slot. Stopping alone never requests a save.</p>
+<p><strong>PENDING</strong> means the capture is still in memory. Stop with PLAY, release the controls and wait about 1.5 seconds for <strong>SAVED</strong> before powering off. Grooves preserve settings and seeds. Moving patterns keep evolving.</p>
+<p><strong>Storage compatibility</strong> · Other firmware can reuse the same flash space. <strong>READ ONLY</strong> means Tumble found unrecognized data and will leave it alone. A temporary Snapshot still works until power-off.</p>
+<h2 id="install">Install on an FM-1</h2>
+<p><strong>One instrument at a time.</strong> This is an unofficial development build for the original M-VAVE FM-1. It replaces the running instrument. Switching firmware clears live edits and may overwrite saved data. Back up your projects using the current firmware’s tools first. Record irreplaceable takes. Tumble has no project export. Read <a href="#recovery">Recovery and switching</a> before starting.</p>
+<ul>
+<li><strong>File</strong> · <code>Tumble-dev3.fwsc</code> · build <code>F0D4508C</code> · USB name <code>Tumble FM-1</code></li>
+<li><strong>Full firmware ID</strong> · <code>FM-1_972300</code>. This development ID is self-assigned. A short ID can match another project. Use the full identity and checksum.</li>
+<li><strong>Firmware SHA-256</strong> · <code>fc40985f19f18d2f6e9138343b57407ea1a92eb169a166b1ed447981f0fdf9d7</code></li>
+</ul>
+<h3>Before connecting</h3>
+<ol>
+<li>Extract the entire ZIP. Open a terminal in the folder containing <code>Tumble-dev3.fwsc</code> and <code>tools</code>. Verify the firmware checksum with <code>shasum -a 256 Tumble-dev3.fwsc</code> on macOS, <code>sha256sum Tumble-dev3.fwsc</code> on Linux or <code>Get-FileHash Tumble-dev3.fwsc -Algorithm SHA256</code> in Windows PowerShell. The 64 characters should match the value above, ignoring case. Stop on a mismatch. This checks for file damage. Get the ZIP from a source you trust.</li>
+<li>Turn down the synth and your monitors. Close DAWs, MIDI tools and browser tabs that use the FM-1. Connect just one FM-1, running normally, with a USB data cable and stable power. Leave it connected through both restarts.</li>
+<li>Use <strong>one</strong> install method. With a trusted FM-1 updater that supports local community packages, select <code>Tumble-dev3.fwsc</code> and follow that updater’s instructions. For the supplied fm1-base command-line installer, follow the steps below. There’s no separate bootloader install.</li>
+</ol>
+<h3>Check your device</h3>
+<p>Use Python 3.11 or 3.12. The first two commands create a local environment and download the MIDI libraries. The third reads the connected device identity. Run one line at a time.</p>
+<p><strong>macOS or Linux</strong></p>
+<pre><code class="language-sh">python3 -m venv fm1env
+./fm1env/bin/python -m pip install mido python-rtmidi
+./fm1env/bin/python tools/fm1_install.py --info
+</code></pre>
+<p><strong>Windows PowerShell</strong></p>
+<pre><code class="language-powershell">py -3 -m venv fm1env
+.\fm1env\Scripts\python.exe -m pip install mido python-rtmidi
+.\fm1env\Scripts\python.exe tools/fm1_install.py --info
+</code></pre>
+<p>Check for your current firmware and a running device. Stop if the identity is unexpected, the flash is reported as unknown or the device already shows an unfinished update. If the installer reports M-VAVE Open firmware, follow its guidance for returning to stock first. Never force a write.</p>
+<h3>Write the firmware</h3>
+<p><strong>macOS or Linux</strong></p>
+<pre><code class="language-sh">./fm1env/bin/python tools/fm1_install.py Tumble-dev3.fwsc --classic --no-resources
+</code></pre>
+<p><strong>Windows PowerShell</strong></p>
+<pre><code class="language-powershell">.\fm1env\Scripts\python.exe tools/fm1_install.py Tumble-dev3.fwsc --classic --no-resources
+</code></pre>
+<p>Check that <strong>package</strong> reads <code>FM-1_972300</code> and <strong>device</strong> matches the FM-1 you identified. Enter <code>y</code> only if both are correct. Let both passes and restarts finish. Wait for the installer to finish and the instrument to appear. Run the same <code>--info</code> command again. Look for <code>FM-1_972300</code> and check that the instrument responds on its normal play screen. Once it’s running, you can play standalone.</p>
+<h2 id="recovery">Recovery and switching</h2>
+<p>If a transfer stalls, keep power connected. Let the installer finish or report an error. If the FM-1 stays in the update loader from this transfer, restore the USB data connection if needed and repeat the <strong>same write command with the same package</strong>. If the loader belongs to a different update, finish that update with its original installer. On an identity mismatch or repeated error, stop and keep the exact message for troubleshooting.</p>
+<p>To switch from a working build, first save and back up anything important. Install the other instrument from its own ZIP or use <strong>Back to official V15</strong> on <a href="https://thefirmwarehub.com/">The Firmware Hub</a>. Restoring firmware cannot guarantee recovery of earlier projects. See <a href="https://thefirmwarehub.com/tools/rescue/">FM-1 rescue</a> for a synth that no longer starts normally.</p>
+<h2 id="tests">What’s been tested</h2>
+<p>Tumble dev 3 was installed over Tumble dev 2. Snapshot and a numbered slot were captured, recalled during playback and written after stop with flash readback on one FM-1. The USB recording test used remote panel events and reported zero missed audio buffers.</p>
+<p>The firmware passed a strict offline FM1Kit package check. The supplied Python installer completed <strong>simulated</strong> transfers from stock V15, V16 and an interrupted loader. The physical install used FM1Kit on one FM-1. Direct installs from stock, physical rollback, other hardware revisions and cold power-up of saved patches remain unverified.</p>
+<p>Tumble uses the panel and internal clock. Incoming MIDI notes and clock are ignored. USB stereo capture works. Bluetooth and USB playback into the synth are disabled. The speech dictionary is incomplete. Other firmware can reuse Tumble’s save sectors.</p>
+<p>When reporting a problem, include your previous firmware, the full ID above, what you pressed and what appeared on screen. Omit device serial numbers.</p>
+<h2 id="source">Source and credits</h2>
+<p>The <a href="source/app/">application source</a> and <a href="source/build-device.sh">build script</a> are available under the <a href="source/licenses/LICENSE">Mozilla Public License 2.0</a>. The installer comes from fm1-base. <a href="COMPONENTS.md">Component credits and rebuild steps</a> identify the exact fm1-base and felucca-bsp source revisions and the third-party terms. <code>SHA256SUMS</code> covers the files in this kit.</p>
+<p>The demo starts with Undertow. A and B stay locked while the other parts change. Factory presets include Undertow, Five Over Four, After Rain, Loose Change, Low Tide, Night Bus, Driftwood and Blank. The demo takes are separate from your own Snapshot and six groove slots.</p>
+<footer><a href="#top">Back to top ↑</a> · <a href="README.md">Quick reference</a> · <a href="MANUAL.md">Full guide in Markdown</a></footer></main></body></html>

@@ -1,0 +1,141 @@
+# SAVE must open the bank with one hold and write only on a second hold.
+# Build a locked foundation, two independent loop lengths and a pinned note.
+wait 600
+expect bank 0
+expect slots 0
+expect source 0
+expect blocked 0
+expect saved 0
+expect queued 0
+expect store_tries 0
+tapkey b0
+tapkey b8
+tapkey b1
+tapkey b8
+tapkey b3
+tap SEQ
+spin K3 -2
+wait 70
+tapkey w10
+expect lenC 13
+expect lenD 11
+expect lockmask 3
+tap ARP
+spin K2 5
+wait 80
+key w0 down 100
+wait 90
+spin K1 2
+wait 80
+key w0 up
+wait 80
+expect plen 5
+expect pins 1
+expect n0 2
+press SAVE
+wait 610
+expect bank 0
+wait 200
+expect bank 1
+expect slot 0
+wait 1250
+release SAVE
+wait 80
+expect bank 1
+expect saved 0
+expect slots 0
+expect store_tries 0
+tapkey w5
+expect slot 5
+expect lane 3
+expect pins 1
+press SAVE
+wait 870
+expect store_tries 0
+wait 260
+expect slots 32
+expect queued 1
+# Keeping the button held blocks the deferred commit, even after 2 s.
+wait 2110
+expect store_tries 0
+release SAVE
+wait 80
+expect bank 1
+expect slot 5
+expect saved 0
+expect store_tries 0
+wait 2000
+expect queued 0
+expect store_writes 1
+expect store_tries 1
+# Re-saving an identical recipe should spare the flash.
+press SAVE
+wait 1120
+release SAVE
+wait 2000
+expect queued 0
+expect store_tries 1
+expect slots 32
+tap HOME
+expect bank 0
+power
+wait 600
+expect bank 0
+expect slots 32
+expect blocked 0
+expect source 0
+expect running 0
+expect patch 0
+expect saved 0
+expect queued 0
+expect lenC 15
+expect lenD 16
+expect lockmask 0
+expect pins 0
+expect n0 0
+expect plen 16
+tap ARP
+press SAVE
+wait 810
+release SAVE
+wait 80
+tapkey w5
+expect slot 5
+expect lenD 16
+tap SEL
+wait 80
+expect bank 0
+expect source 6
+expect running 0
+expect page 1
+expect lane 3
+expect lenA 16
+expect lenB 16
+expect lenC 13
+expect lenD 11
+expect lockmask 3
+expect mode 5
+expect pitch 1
+expect plen 5
+expect pins 1
+expect n0 2
+expect n1 1
+expect store_tries 1
+# One undo must restore all the pre-load state, including the groove label.
+tap OCT-
+expect source 0
+expect lenC 15
+expect lenD 16
+expect lockmask 0
+expect plen 16
+expect pins 0
+expect n0 0
+tap OCT+
+expect source 6
+expect lenC 13
+expect lenD 11
+expect lockmask 3
+expect plen 5
+expect pins 1
+expect n0 2
+expect store_tries 1

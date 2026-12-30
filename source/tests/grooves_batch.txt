@@ -1,0 +1,163 @@
+# One live performance, six independent lengths and a quick Snapshot.
+# A single commit after stop, no writes from unmarked changes.
+wait 600
+tap SEQ
+tap PLAY
+tapkey w10
+tap SAVE
+tapkey w12
+press SAVE
+wait 800
+release SAVE
+wait 80
+tapkey w0
+press SAVE
+wait 1100
+release SAVE
+wait 70
+tap HOME
+tapkey w9
+press SAVE
+wait 800
+release SAVE
+wait 80
+tapkey w1
+press SAVE
+wait 1100
+release SAVE
+wait 80
+tap HOME
+tapkey w8
+press SAVE
+wait 800
+release SAVE
+wait 80
+tapkey w2
+press SAVE
+wait 1100
+release SAVE
+wait 80
+tap HOME
+tapkey w7
+press SAVE
+wait 800
+release SAVE
+wait 80
+tapkey w3
+press SAVE
+wait 1100
+release SAVE
+wait 80
+tap HOME
+tapkey w6
+press SAVE
+wait 800
+release SAVE
+wait 80
+tapkey w4
+press SAVE
+wait 1100
+release SAVE
+wait 80
+tap HOME
+tapkey w5
+press SAVE
+wait 800
+release SAVE
+wait 80
+tapkey w5
+press SAVE
+wait 1100
+release SAVE
+wait 80
+tap HOME
+tapkey w3
+wait 2100
+expect store_tries 0
+expect slots 63
+expect lenD 4
+expect queued 1
+tap PLAY
+wait 800
+tap PLAY
+wait 2000
+expect store_tries 0
+tap PLAY
+wait 2000
+expect store_writes 1
+expect queued 0
+expect lenD 4
+power
+wait 600
+expect saved 1
+expect slots 63
+expect lenD 11
+expect patch 8
+tap SAVE
+wait 1850
+expect store_tries 1
+expect queued 0
+press SAVE
+wait 800
+release SAVE
+wait 70
+tapkey w0
+tap SEL
+wait 70
+expect source 1
+expect lenD 13
+press SAVE
+wait 800
+release SAVE
+wait 70
+tapkey w1
+tap SEL
+wait 70
+expect source 2
+expect lenD 10
+press SAVE
+wait 800
+release SAVE
+wait 70
+tapkey w2
+tap SEL
+wait 70
+expect source 3
+expect lenD 9
+press SAVE
+wait 800
+release SAVE
+wait 70
+tapkey w3
+tap SEL
+wait 70
+expect source 4
+expect lenD 8
+press SAVE
+wait 800
+release SAVE
+wait 70
+tapkey w4
+tap SEL
+wait 70
+expect source 5
+expect lenD 7
+press SAVE
+wait 800
+release SAVE
+wait 70
+tapkey w5
+tap SEL
+wait 70
+expect source 6
+expect lenD 6
+tap PLAY
+wait 600
+tap PLAY
+wait 2600
+expect store_tries 1
+power
+wait 600
+expect lenD 11
+expect patch 8
+expect slots 63

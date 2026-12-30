@@ -1,0 +1,32 @@
+# A short SEQ tap never consumes an undo entry. HOME stays a hit editor.
+wait 600
+spin PRESET -1
+wait 70
+tap HOME
+tapkey w15
+wait 70
+expect mask 32768
+tap SEQ
+tap OCT-
+expect mask 0
+tap OCT+
+expect mask 32768
+expect page 7
+# Shorten a Hand loop, then restore it without losing the high hit.
+tapkey w3
+wait 70
+expect length 4
+expect hits 0
+expect accents 0
+tapkey w15
+wait 70
+expect length 16
+expect hits 1
+expect mask 32768
+tap HOME
+tapkey w3
+wait 70
+expect length 16
+expect mask 32776
+expect hits 2
+expect jumbles 0

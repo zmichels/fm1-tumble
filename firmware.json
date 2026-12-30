@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "id": "tumble",
+  "name": "Tumble",
+  "author": "zmichels",
+  "license": "MPL-2.0",
+  "tagline": "Four independent rhythms and pitch loops for the M-VAVE FM-1",
+  "description": "Keep the kick steady while a seven-step pluck crosses a sixteen-step beat. Give each of four parts its own sound, rhythm and pitch loop. Lock the parts you like and shuffle the rest, pin notes or record a pitch pass. Save a startup Snapshot and six more grooves.",
+  "tags": ["groovebox", "drum-machine", "sequencer", "generative"],
+  "install": "https://github.com/zmichels/fm1-tumble/blob/main/MANUAL.md#install-on-an-fm-1",
+  "site": "https://github.com/zmichels/fm1-tumble",
+  "source": "https://github.com/zmichels/fm1-tumble",
+  "screenshot": "screen.png",
+  "hardware": {
+    "models": ["FM-1"],
+    "flash": ["856014", "B36014"],
+    "features": ["usb-audio-in", "velocity", "screen-reader"]
+  },
+  "credits": "Built on fm1-base and felucca-bsp. See COMPONENTS.md for credits, licences and build instructions."
+}

@@ -1,0 +1,19 @@
+wait 600
+tap PLAY
+wait 2800
+spin PRESET 1
+wait 3400
+spin PRESET 1
+wait 3100
+spin PRESET 1
+wait 3000
+spin PRESET 1
+wait 3700
+spin PRESET 1
+wait 2900
+spin PRESET 1
+wait 3400
+expect running 1
+expect peak_db_min -29
+expect peak_db_max -0.5
+tap PLAY

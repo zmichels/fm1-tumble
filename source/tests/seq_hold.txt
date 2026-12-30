@@ -1,0 +1,107 @@
+# A release before 700 ms cancels. The page is already active on key down.
+wait 600
+press SEQ
+wait 80
+expect page 7
+expect seqarm 1
+wait 520
+expect jumbles 0
+release SEQ
+wait 750
+expect seqarm 0
+expect jumbles 0
+# A turn during the long press edits the addressed part and cancels jumbling.
+press SEQ
+wait 100
+spin K3 -2
+wait 800
+expect lenC 13
+expect lane 3
+expect seqarm 0
+expect jumbles 0
+release SEQ
+wait 70
+tap OCT-
+expect lenC 15
+# A direct length key during the hold also cancels it.
+press SEQ
+wait 90
+tapkey w8
+wait 780
+expect seqarm 0
+expect jumbles 0
+expect lenD 9
+release SEQ
+wait 70
+tap OCT-
+expect lenD 16
+press SEQ
+wait 90
+tap HOME
+wait 780
+expect page 0
+expect seqarm 0
+expect jumbles 0
+release SEQ
+wait 70
+# Hold A and B fixed and leave D selected. A blocked edit adds no undo entry.
+tapkey b0
+tapkey b8
+tapkey b1
+tapkey b8
+expect lockmask 3
+tap SEQ
+spin K1 -3
+wait 60
+spin K2 -6
+wait 60
+tapkey w7
+wait 70
+expect lenA 16
+expect lenB 16
+expect lane 1
+tap OCT-
+expect lockmask 1
+tap OCT+
+expect lockmask 3
+tapkey b3
+tap PLAY
+press SEQ
+wait 600
+expect jumbles 0
+wait 180
+expect jumbles 1
+wait 1450
+release SEQ
+wait 120
+expect page 7
+expect running 1
+expect seqarm 0
+expect jumbles 1
+expect lockmask 3
+expect lenA 16
+expect lenB 16
+expect hitA 4
+expect hitB 2
+expect lenD <16
+expect sound >11
+# A whole jumble is one edit, including both unlocked rows.
+tap OCT-
+expect lenC 15
+expect lenD 16
+expect hitC 8
+expect hitD 6
+expect sound 13
+expect mode 5
+expect lockmask 3
+tap OCT+
+expect lenD <16
+expect lockmask 3
+tapkey b0
+expect sound 0
+expect mode 4
+tapkey b1
+expect sound 5
+expect mode 2
+tap PLAY
+expect running 0

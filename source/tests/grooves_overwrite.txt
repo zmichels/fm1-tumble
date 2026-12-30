@@ -1,0 +1,170 @@
+# A tap captures a snapshot. Entering and leaving the bank
+# must never replace it, change the order of PRESETS or edit a Hand rhythm.
+wait 600
+spin PRESET 1
+wait 70
+tap SAVE
+expect saved 1
+expect queued 1
+expect bank 0
+expect store_tries 0
+expect bpm 101
+spin PRESET 6
+wait 70
+expect patch 7
+expect hits 0
+tapkey w15
+key w0 down 110
+wait 470
+key w0 up
+wait 70
+expect mask 32769
+expect accents 1
+press SAVE
+wait 800
+release SAVE
+wait 70
+tapkey w0
+expect slot 0
+tapkey w1
+expect slot 1
+tapkey w2
+expect slot 2
+tapkey w3
+expect slot 3
+tapkey w4
+expect slot 4
+tapkey w5
+expect slot 5
+tapkey w2
+expect slot 2
+expect hits 2
+expect mask 32769
+expect accents 1
+expect store_tries 0
+press SAVE
+wait 1100
+release SAVE
+wait 70
+expect slots 4
+expect queued 1
+expect store_tries 0
+tap HOME
+expect bank 0
+expect mask 32769
+expect accents 1
+spin PRESET 1
+wait 70
+expect patch 8
+expect bpm 101
+expect plen 5
+spin PRESET 1
+wait 70
+expect patch 0
+expect bpm 92
+expect source 0
+# Coalesce the snapshot and numbered keeper in the same idle interval.
+wait 2000
+expect queued 0
+expect store_writes 1
+# Save the second groove to a different slot, then cancel an overwrite.
+press SAVE
+wait 810
+release SAVE
+wait 70
+tapkey w4
+press SAVE
+wait 1110
+release SAVE
+wait 70
+expect slots 20
+expect queued 1
+wait 2000
+expect queued 0
+expect store_writes 2
+tapkey w2
+press SAVE
+wait 870
+release SAVE
+wait 290
+expect bank 1
+expect slot 2
+expect queued 0
+expect store_tries 2
+expect slots 20
+# Turning an encoder interrupts the hold without changing the pattern.
+press SAVE
+wait 530
+spin K1 -2
+wait 620
+release SAVE
+wait 70
+expect lenD 16
+expect queued 0
+expect store_tries 2
+expect slots 20
+tap SEL
+wait 70
+expect bank 0
+expect source 3
+expect hits 2
+expect mask 32769
+expect accents 1
+expect mode 0
+expect saved 1
+# Change one hit and actually replace slot 3.
+tap HOME
+tapkey w3
+expect mask 32777
+press SAVE
+wait 810
+release SAVE
+wait 70
+tapkey w2
+press SAVE
+wait 1130
+release SAVE
+wait 70
+expect slots 20
+expect queued 1
+tap HOME
+wait 2000
+expect queued 0
+expect store_writes 3
+power
+wait 600
+expect saved 1
+expect patch 8
+expect bpm 101
+expect plen 5
+expect running 0
+expect slots 20
+expect source 0
+spin PRESET -1
+wait 70
+expect patch 7
+expect hits 0
+press SAVE
+wait 810
+release SAVE
+wait 70
+tapkey w2
+tap SEL
+wait 70
+expect source 3
+expect hits 3
+expect mask 32777
+expect accents 1
+press SAVE
+wait 810
+release SAVE
+wait 70
+tapkey w4
+tap SEL
+wait 70
+expect source 5
+expect bpm 92
+expect mode 5
+expect lenC 15
+expect lenD 16
+expect store_tries 3

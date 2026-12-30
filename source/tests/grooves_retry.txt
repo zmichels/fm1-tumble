@@ -1,0 +1,93 @@
+# A failed flush keeps the new slot in RAM and waits for a manual retry.
+wait 600
+tap SEQ
+tapkey w10
+expect lenD 11
+press SAVE
+wait 810
+release SAVE
+wait 70
+tapkey w1
+flash_fail 1
+press SAVE
+wait 1100
+release SAVE
+wait 2000
+expect store_tries 1
+expect store_writes 0
+expect slots 2
+expect blocked 0
+expect queued 1
+expect bank 1
+expect slot 1
+expect lenD 11
+expect source 0
+flash_fail 0
+wait 4200
+expect store_tries 1
+expect queued 1
+# Saving the identical recipe is an explicit retry after a failure.
+press SAVE
+wait 1100
+release SAVE
+wait 2000
+expect store_tries 2
+expect store_writes 1
+expect queued 0
+expect slots 2
+expect bank 1
+tap HOME
+# A failed replacement remains loadable until power loss.
+tap SEQ
+tapkey w6
+expect lenD 7
+press SAVE
+wait 810
+release SAVE
+wait 70
+tapkey w1
+flash_fail 1
+press SAVE
+wait 1100
+release SAVE
+wait 2000
+expect store_tries 3
+expect store_writes 1
+expect slots 2
+expect queued 1
+expect lenD 7
+expect blocked 0
+tap HOME
+tap SEQ
+tapkey w12
+expect lenD 13
+press SAVE
+wait 810
+release SAVE
+wait 70
+tapkey w1
+tap SEL
+wait 2000
+expect bank 0
+expect source 2
+expect lenD 7
+expect queued 1
+expect store_tries 3
+flash_fail 0
+power
+wait 600
+expect queued 0
+expect slots 2
+expect source 0
+expect lenD 16
+press SAVE
+wait 810
+release SAVE
+wait 70
+tapkey w1
+tap SEL
+wait 70
+expect source 2
+expect lenD 11
+expect store_tries 3
+expect store_writes 1

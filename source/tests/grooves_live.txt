@@ -1,0 +1,121 @@
+# While playing, a keeper can be captured and recalled immediately without
+# touching flash. The part, page and running state survive a live switch.
+wait 600
+tap PLAY
+tap SEQ
+spin K3 -2
+wait 70
+tapkey w10
+press SAVE
+wait 800
+release SAVE
+wait 70
+tapkey w0
+press SAVE
+wait 1110
+release SAVE
+wait 70
+expect slots 1
+expect queued 1
+expect store_tries 0
+tap HOME
+spin PRESET 1
+wait 70
+expect bpm 101
+expect lenC 13
+expect lenD 16
+expect source 0
+tapkey b1
+tap SEQ
+wait 720
+press SAVE
+wait 810
+release SAVE
+wait 70
+expect bank 1
+expect running 1
+tapkey w3
+tap SEL
+expect bank 1
+expect source 0
+expect lane 1
+expect page 7
+expect lenB 16
+expect lenD 16
+expect running 1
+expect store_tries 0
+tapkey w0
+expect lenB 16
+# Even an extended pause must not cause a flash write during playback.
+wait 2450
+expect bank 1
+expect running 1
+expect store_tries 0
+expect slots 1
+expect bpm 101
+expect lenD 16
+expect source 0
+expect lane 1
+tap SEL
+wait 180
+expect bank 0
+expect page 7
+expect lane 1
+expect running 1
+expect source 1
+expect bpm 92
+expect lenA 16
+expect lenB 16
+expect lenC 13
+expect lenD 11
+expect mode 2
+expect saved 0
+expect store_tries 0
+tap OCT-
+wait 110
+expect patch 1
+expect source 0
+expect running 1
+expect lane 1
+expect page 7
+expect bpm 101
+expect lenD 16
+tap OCT+
+wait 110
+expect source 1
+expect running 1
+expect lane 1
+expect lenD 11
+expect bpm 92
+expect store_tries 0
+expect queued 1
+tap PLAY
+expect running 0
+wait 960
+expect store_tries 0
+# A turn resets the idle window. The queued recipe still has B at 16.
+spin K2 -3
+wait 950
+expect lenB 13
+expect queued 1
+expect store_tries 0
+wait 2000
+expect queued 0
+expect store_tries 1
+expect store_writes 1
+power
+wait 600
+expect running 0
+expect saved 0
+expect patch 0
+expect slots 1
+press SAVE
+wait 800
+release SAVE
+wait 70
+tapkey w0
+tap SEL
+expect source 1
+expect lenC 13
+expect lenB 16
+expect lenD 11
