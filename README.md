@@ -2,6 +2,8 @@
 
 Keep the kick and brush steady. Give the pluck an eleven-step rhythm, shorten it to seven, then throw the other sounds and beats up in the air. Tumble is a four-part groovebox for the M-VAVE FM-1 with independent rhythm and pitch loops, 16 sounds and 10 rhythm modes.
 
+**[Play Tumble in your browser](https://zmichels.github.io/fm1-tumble/)** · No FM-1 required. Lower your volume and press **Play** or **Space**. Start **Undertow**, then press **7** to shuffle the unlocked beats. Tap **Z** and change the length of a part. Press **X** to catch the groove, then stop and wait for **SAVED**. Browser saves stay in this browser profile.
+
 [Download dev 3](https://github.com/zmichels/fm1-tumble/releases/download/dev-3/Tumble-dev3-FM1.zip) · [Hear Eleven and Seven](demo.mp3) · [Full guide](MANUAL.md) · [Install](MANUAL.md#install-on-an-fm-1) · [Recovery](MANUAL.md#recovery-and-switching)
 
 ![Simulated FM-1 screen with A and B locked at 16 steps, C at 13 and D at 11](screen.png)

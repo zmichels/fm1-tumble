@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#141516">
+<title>Tumble · Play the FM-1 in your browser</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23232727'/%3E%3Cpath stroke='%23ff835a' stroke-width='4' d='M7 8h18M11 14h14M7 20h10M7 26h6'/%3E%3C/svg%3E">
+<meta name="description" content="Keep the kick. Change the lengths, sounds and pitches of four parts while the groove plays.">
+<meta property="og:title" content="Play Tumble · FM-1 dev 3">
+<meta property="og:description" content="Keep the kick. Change the lengths, sounds and pitches of four parts while the groove plays.">
+<meta property="og:image" content="https://raw.githubusercontent.com/zmichels/fm1-tumble/main/screen.png">
+<style>__CSS__</style>
+</head>
+<body>
+<main>
+<header>
+<div class="brand"><svg viewBox="0 0 40 38" aria-hidden="true"><path stroke="#ff805c" d="M0 4h30"/><path stroke="#f3cb72" d="M11 14h29"/><path stroke="#7dd8c3" d="M0 24h22"/><path stroke="#b3a1ff" d="M11 34h18"/></svg>
+<h1>Tumble</h1><span>FM-1<br>Dev 3</span></div>
+<div class="preset">
+<button id="prev" aria-label="Previous preset"><svg viewBox="0 0 20 20"><path d="m12 5-5 5 5 5"/></svg></button>
+<div><small id="patchId">Preset 01</small><strong id="patch">Undertow</strong></div>
+<button id="next" aria-label="Next preset"><svg viewBox="0 0 20 20"><path d="m8 5 5 5-5 5"/></svg></button>
+</div>
+<div class="actions">
+<button id="guide"><svg viewBox="0 0 24 24"><path d="M3 4.5C6 3.8 9 4 12 6v14c-3-2-6-2.2-9-1.5zM21 4.5C18 3.8 15 4 12 6v14c3-2 6-2.2 9-1.5z"/></svg>Guide</button>
+<button id="play" aria-keyshortcuts="Space"><i></i><span id="verb">Play</span><kbd>Space</kbd></button>
+</div>
+</header>
+<div class="layout">
+<section aria-label="FM-1 synthesizer">
+<div class="device">
+<svg id="panel" viewBox="0 0 1000 640" role="group" aria-label="Interactive FM-1 panel"></svg>
+<button id="zoom" title="Enlarge the LCD" aria-label="Enlarge display"><canvas width="240" height="240" id="lcd"></canvas></button>
+</div>
+</section>
+<aside>
+<div class="readout"><span id="part">D</span><strong id="sound">Pluck</strong><span id="mode">Skip</span><span id="run">Ready</span></div>
+<button id="scope" title="Enlarge the LCD" aria-label="Enlarge display"><canvas width="240" height="240" id="field"></canvas></button>
+<div class="coach">
+<div class="row" aria-live="polite"><h2 id="page">Home</h2><span id="steps">16 steps</span></div>
+<p id="hint"></p>
+</div>
+</aside>
+</div>
+<footer>
+<div class="tips"><span><kbd>X</kbd>Tap SAVE · Hold for slots</span><span><svg viewBox="0 0 24 24"><path d="M5 20a10 10 0 1 1 14 0M12 13l5-6"/></svg>Drag knobs up or down</span><span><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M7 5v14m5-14v14m5-14v14"/></svg>Type the small key labels</span></div>
+<span id="status" role="status"></span><button id="labels" aria-pressed="true"><i></i>Panel labels</button>
+</footer>
+<nav class="resources" aria-label="Firmware resources">
+<span>Browser edition · No FM-1 required</span>
+<a href="https://github.com/zmichels/fm1-tumble/releases/tag/dev-3" target="_blank" rel="noopener">Get Tumble dev 3 ↗</a>
+<a href="https://github.com/zmichels/fm1-tumble#readme" target="_blank" rel="noopener">Controls ↗</a>
+<a href="https://github.com/zmichels/fm1-tumble/blob/main/COMPONENTS.md" target="_blank" rel="noopener">Source &amp; credits ↗</a>
+</nav>
+<div id="warning" role="alert" hidden></div>
+</main>
+<dialog id="help">
+<div class="dialoghead"><h2>Playing Tumble · Dev 3</h2><button class="close" aria-label="Close guide">×</button></div>
+<h3>Find a groove</h3>
+<p>Hit <b>Play</b> on Undertow. Tap a black key marked <b>A–D</b> to audition and select that part. Turn <b>SELECT</b> to swap its sound or <b>ALGORITHM</b> to change its rhythm. <b>HOME</b> gives you length, hits, shift and motion for that part.</p>
+<p>On <b>HOME</b> each white key is a sixteenth note. Tap to toggle a hit or hold for an accent. Your first edit fixes that part’s current rhythm in place. Turn Hits down to zero to clear a Hand pattern.</p>
+<h3>Keep the groove and change the rest</h3>
+<p>Tap black key <b>A</b>, then <b>Lock</b>. Do the same for <b>B</b>. Now try the three middle black keys on C and D. <b>Sounds</b> swaps instruments, <b>Beats</b> changes rhythms and <b>Length</b> picks new lengths. Tap <b>Lock</b> again on a part to release it.</p>
+<p>Hold <b>SEQ</b> alone for 0.7 seconds to jumble all three properties once on every unlocked part. To change only one part’s sound and rhythm, hold its A–D key first and tap SEQ. Its length stays put. <b>OCT−</b> undoes the last edit. <b>OCT+</b> redoes it.</p>
+<p>On <b>HOME</b>, press <b>SEL</b> to catch the current unlocked rhythms as Hand patterns before saving. Otherwise moving generators continue to evolve. Lock the parts you want to protect from shuffles.</p>
+<h3>Set the loop lengths</h3>
+<p>Tap <b>SEQ</b> to open Lengths. Knobs 1–4 set the rhythm lengths of A–D. Or select a part and tap a white key to choose its last step. Try C at 15 against D at 16 and listen for C arriving a step earlier each time. Press <b>HOME</b> to edit hits again.</p>
+<h3>Record some pitch</h3>
+<p>Select <b>D</b> and press <b>ARP</b>. Set knob 2 to 5 and listen to a five-step melody moving across the 16-step beat. Link the lengths again by turning knob 2 all the way down.</p>
+<p>Turn knob 1 during playback for a brief pitch preview. Press <b>REC</b> and turn <b>KNOB1</b> to write one pitch loop. On ARP, tap a white key to pin or unpin that step. Hold its shortcut and turn knob 1 to set and pin a note. The last black key rolls a new line. The yellow dots above the pitch bars mark pinned steps. Pinned notes survive both operations. <b>SEL</b> on ARP switches the pitch sequence on or off.</p>
+<h3 id="saveHelp">Catch a groove while playing</h3>
+<p><b>Tap SAVE</b> to capture the groove settings at the moment you press the button. Keep playing and changing them. You can immediately recall <b>Snapshot</b> after Blank on <b>PRESETS</b>. Later edits stay out of Snapshot until you tap SAVE again.</p>
+<p><b>PENDING</b> means your take is in memory. Stop playback and leave the controls alone for about 1.5 seconds. Wait for <b>SAVED</b> before switching off or reloading. On the next start Tumble opens on your saved Snapshot, stopped.</p>
+<h3>Keep six more grooves</h3>
+<p><b>Hold SAVE</b> for 0.7 seconds, then release it. This opens Grooves and leaves Snapshot alone. Tap white key <b>1–6</b> to select a slot. On a computer use <kbd>Q</kbd> <kbd>W</kbd> <kbd>E</kbd> <kbd>R</kbd> <kbd>T</kbd> <kbd>Y</kbd>.</p>
+<p><b>Hold SAVE again</b> for 1 second to store or replace that slot. Release early to cancel. You can queue a different groove in each slot during a jam. The last save to each slot wins. Stop and wait for <b>SAVED</b> to keep them.</p>
+<p><b>SEL</b> recalls the selected slot, even while playing. <b>HOME</b> leaves Grooves.</p>
+<p>This player keeps Snapshot and the six slots in this browser when local storage is available. Reopen this page in the same browser profile. Clearing site data or ending a private session can erase them. Browser saves stay separate from the FM-1.</p>
+<h3>Knobs 1 through 4</h3><div id="table"></div>
+<h3>Browser shortcuts</h3>
+<p>Tap or hold <kbd>X</kbd> for SAVE. Press <kbd>C</kbd> for SEL or <kbd>Esc</kbd> to leave Grooves.</p>
+<p>Drag a knob vertically, scroll over it or click it to advance one step. Shift-click reverses. Hold Shift while dragging for finer control. Focused knobs also respond to the arrow keys.</p>
+<p>Use <kbd>Space</kbd> to play or stop. Tap or hold <kbd>Z</kbd> for SEQ. <kbd>1</kbd> through <kbd>0</kbd> and <kbd>−</kbd> play the black keys. <kbd>Q–I</kbd> and <kbd>A–K</kbd> play the white keys. Strike lower on a part key for more velocity. Click either display for a closer look.</p>
+</dialog>
+<dialog id="magnify"><div class="dialoghead"><h2>FM-1 display</h2><button class="close" aria-label="Close display">×</button></div><canvas id="large" width="240" height="240"></canvas></dialog>
+<script type="module">
+__PANEL__
+__APP__
+</script>
+<!-- __NOTICES__ -->
+</body></html>
